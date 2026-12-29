@@ -20,10 +20,9 @@ if (text.length > 0) {
   const kept = [];
   for (let i = lines.length - 1; i >= 0; i--) {
     const line = lines[i];
-    if (!seen.has(line)) {
-      seen.add(line);
-      kept.push(line);
-    }
+    const before = seen.size;
+    seen.add(line);
+    if (seen.size !== before) kept.push(line);
   }
   kept.reverse();
   output = kept.join("\n") + "\n";
