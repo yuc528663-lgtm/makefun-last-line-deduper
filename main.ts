@@ -25,7 +25,7 @@ if (text.length > 0) {
     if (seen.size !== sizeBefore) kept.push(line);
   }
   kept.reverse();
-  output = kept.join("\n") + "\n";
+  output = `${kept.join("\n")}\n`;
 }
 
 mkdirSync(outputDir, { recursive: true });
